@@ -35,3 +35,6 @@ The "Illegal instruction" is basically a segfault.
 
 I've traced it down, and the instruction which fails is:
 **/usr/lib/ghc/bin/ghc-pkg --global-package-db /usr/lib/ghc/package.conf.d recache --global**
+
+sometimes fails / sometimes not (delete char before #)
+(sid_hppa)deller@paq:~/build/ghc/ghc-9.0.2$ cat ../LOG.dh_auto_build | grep -av "si_code=SI_TIMER"  | grep -v "Successful"  # | vi  -
