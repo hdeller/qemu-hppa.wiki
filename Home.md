@@ -38,3 +38,6 @@ I've traced it down, and the instruction which fails is:
 
 sometimes fails / sometimes not (delete char before #)
 (sid_hppa)deller@paq:~/build/ghc/ghc-9.0.2$ cat ../LOG.dh_auto_build | grep -av "si_code=SI_TIMER"  | grep -v "Successful"  # | vi  -
+
+Unterschied:
+cat ../LOG.dh_auto_build | grep -av "si_code=SI_TIMER"  | grep -v "Successful"  | QEMU_STRACE=1 grep getrlimit 2>&1 | tee p2
