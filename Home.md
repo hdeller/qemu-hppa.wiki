@@ -7,18 +7,14 @@ akonadi-contacts fails with  on pasta:
 https://buildd.debian.org/status/logs.php?pkg=akonadi-contacts&arch=hppa
 
 ## ghc failure with git master:
-I'm facing crashes with ghc on debian/hppa.
-Those crashes only happen inside a qemu 32-bit linux-user emulation,
-but not on physical (64-bit) hardware.
+Those crashes only happen inside a qemu 32-bit linux-user emulation, but not on physical (64-bit) hardware.
 My *assumption* is, that the ghc 9.0.x versions use an assembler instruction
 which seems to be executed correctly on a 64-bit CPU, but fails (or works
 differently) on a 32-bit CPU.
 I think ghc 8.8.4 worked ok, but that would need more investigation.
 
-Since you are the expert on ghc, would you be willing to look into that issue?
-
 As an example you can see here:
- https://buildd.debian.org/status/logs.php?pkg=haskell-filestore&arch=hppa
+**https://buildd.debian.org/status/logs.php?pkg=haskell-filestore&arch=hppa**
 "pasta" and "pacific" are x86 machines which run qemu-linux-user to emulate a hppa machine.
 On those build servers the build failed.
 On the other build servers the build succeeded.
@@ -38,4 +34,4 @@ dpkg: error processing package ghc (--configure):
 The "Illegal instruction" is basically a segfault.
 
 I've traced it down, and the instruction which fails is:
-/usr/lib/ghc/bin/ghc-pkg --global-package-db /usr/lib/ghc/package.conf.d recache --global
+**/usr/lib/ghc/bin/ghc-pkg --global-package-db /usr/lib/ghc/package.conf.d recache --global**
