@@ -48,3 +48,9 @@ Author: Owen Anderson <oanderso@google.com>
 Date:   Thu Jul 1 22:12:55 2021 +0000
 
     fd-trans: Fix race condition on reallocation of the translation table.
+
+
+Haskell error:
+https://buildd.debian.org/status/fetch.php?pkg=haskell-graphviz&arch=hppa&ver=2999.20.1.0-1&stamp=1658276316&raw=0
+Unknown opcode: `bv %r0(%r2)
+
